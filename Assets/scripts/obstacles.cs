@@ -1,0 +1,38 @@
+using JetBrains.Annotations;
+using UnityEngine;
+
+public class obstacles : MonoBehaviour
+
+{
+ public float minSize = 0.2f;
+public float maxSize = 1.5f;
+public float minSpeed = 25f;
+public float maxSpeed = 100f;
+public float maxSpinSpeed =10f;
+Rigidbody2D rb;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+ 
+
+
+float randomSize = Random.Range(minSize, maxSize);
+transform.localScale = new Vector3(randomSize, randomSize, 1);
+rb = GetComponent<Rigidbody2D>();
+float randomSpeed = Random.Range(minSpeed, maxSpeed)/randomSize;
+Vector2 randomDirection = Random.insideUnitCircle;
+rb.AddForce(randomDirection * randomSpeed);
+
+float randomTorque=Random.Range(-maxSpinSpeed,maxSpinSpeed);
+rb.AddTorque(randomTorque);
+
+
+
+    }
+
+// Update is called once per frame
+void Update()
+{
+
+}
+}
